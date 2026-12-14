@@ -1,0 +1,5 @@
+atc_code,therapy_area,stockout_days,est_lost_units,est_lost_revenue_inr,lost_as_pct_of_actual_revenue,loss_rank
+R03,Respiratory,198,1490.4,223560.0,12.84,1
+N02BE,Pain & fever,25,912.1,18241.0,1.45,2
+N05B,Mental health (Rx),39,351.3,14052.0,1.88,3
+M01AB,Pain & inflammation,19,118.7,3562.0,1.12,4

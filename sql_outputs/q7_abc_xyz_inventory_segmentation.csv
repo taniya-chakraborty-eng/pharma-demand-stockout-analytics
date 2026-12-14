@@ -1,0 +1,9 @@
+atc_code,therapy_area,revenue_rank,revenue_inr,cv,abc_class,xyz_class,stocking_policy
+R03,Respiratory,1,1741323.0,1.17,A,Z,"High value, erratic: keep safety stock, review weekly"
+N02BE,Pain & fever,2,1260108.0,0.52,A,X,"High value, predictable: automatic reorder, never stock out"
+N05B,Mental health (Rx),3,745829.0,0.63,A,Y,"High value, predictable: automatic reorder, never stock out"
+M01AB,Pain & inflammation,4,318028.0,0.54,B,X,"Low value, predictable: periodic bulk orders"
+M01AE,Pain & inflammation,5,205116.0,0.55,B,X,"Low value, predictable: periodic bulk orders"
+N02BA,Pain & fever,6,122583.0,0.61,B,Y,"Low value, predictable: periodic bulk orders"
+R06,Allergy,7,122156.0,0.83,B,Y,"Low value, predictable: periodic bulk orders"
+N05C,Mental health (Rx),8,112496.0,1.84,C,Z,"Low value, erratic: order on demand, minimal stock"

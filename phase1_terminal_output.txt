@@ -1,0 +1,78 @@
+
+==============================================================================
+1. DATA QUALITY AUDIT
+==============================================================================
+                       check     result
+         Rows (days) in file       2106
+                  First date 2014-01-02
+                   Last date 2019-10-08
+      Days in calendar range       2106
+      Missing calendar dates          0
+             Duplicate dates          0
+        Missing (NaN) values          0
+             Negative values          0
+Zero-sales cells (all drugs)       2393
+
+==============================================================================
+2. STAR SCHEMA WRITTEN TO cleaned_data/
+==============================================================================
+fact_daily_sales.csv : 16,848 rows (2,106 days x 8 ATC codes)
+dim_drug_atc.csv     : 8 rows
+dim_calendar.csv     : 2,106 rows
+High-velocity drugs (avg > 5 units/day): M01AB, N02BE, N05B, R03
+Possible stockout days flagged: 281
+
+==============================================================================
+3. PARETO (80/20) - REVENUE (assumed INR prices) & VOLUME
+==============================================================================
+atc_code  total_units  total_revenue_inr  revenue_share_pct  cumulative_revenue_pct  volume_share_pct pareto_class
+     R03     11608.82         1741323.44              37.63                   37.63              9.10  A (top 80%)
+   N02BE     63005.40         1260108.05              27.23                   64.86             49.38  A (top 80%)
+    N05B     18645.74          745829.48              16.12                   80.98             14.61  A (top 80%)
+   M01AB     10600.94          318028.12               6.87                   87.85              8.31   B/C (tail)
+   M01AE      8204.62          205115.62               4.43                   92.28              6.43   B/C (tail)
+   N02BA      8172.21          122583.17               2.65                   94.93              6.40   B/C (tail)
+     R06      6107.82          122156.35               2.64                   97.57              4.79   B/C (tail)
+    N05C      1249.96          112496.25               2.43                  100.00              0.98   B/C (tail)
+
+==============================================================================
+4. DEMAND VOLATILITY - COEFFICIENT OF VARIATION (CV = std / mean)
+==============================================================================
+atc_code  avg_daily_units    cv demand_type  is_high_velocity  std_daily_units  zero_sales_days  stockout_flag_days
+   N02BE           29.917 0.521    Variable                 1           15.591               26                  25
+   M01AB            5.034 0.544    Variable                 1            2.738               40                  19
+   M01AE            3.896 0.548    Variable                 0            2.133               36                   0
+   N02BA            3.880 0.614    Variable                 0            2.384               78                   0
+    N05B            8.854 0.633    Variable                 1            5.606               43                  39
+     R06            2.900 0.833    Variable                 0            2.416              256                   0
+     R03            5.512 1.166     Erratic                 1            6.429              484                 198
+    N05C            0.594 1.842     Erratic                 0            1.093             1430                   0
+
+==============================================================================
+5. SEASONAL DEMAND SURGE INDEX (season avg / overall avg, 1.00 = normal)
+==============================================================================
+atc_code  Winter  Spring  Summer  Autumn peak_season  peak_surge_index
+     R06    0.54    1.48    1.20    0.71      Spring              1.48
+   N02BE    1.30    0.88    0.68    1.19      Winter              1.30
+     R03    1.30    1.03    0.63    1.07      Winter              1.30
+    N05C    1.14    0.96    0.94    0.96      Winter              1.14
+   M01AE    1.12    0.95    0.94    1.00      Winter              1.12
+   N02BA    1.12    0.98    0.92    0.98      Winter              1.12
+    N05B    1.12    0.89    0.95    1.05      Winter              1.12
+   M01AB    0.99    0.98    1.02    1.01      Summer              1.02
+
+==============================================================================
+6. UNITS SOLD PER YEAR (2014 starts 2 Jan, 2019 ends 8 Oct - partial years)
+==============================================================================
+ year  M01AB  M01AE  N02BA   N02BE   N05B  N05C    R03    R06  days_in_data
+ 2014 1447.0 1257.0 1616.0  9274.0 4315.0 273.0 1255.0  800.0           364
+ 2015 1896.0 1497.0 1609.0 11923.0 2965.0 159.0 1721.0  983.0           365
+ 2016 2107.0 1589.0 1655.0 13336.0 3138.0 207.0 2137.0 1065.0           366
+ 2017 1847.0 1387.0 1288.0  9259.0 2556.0 180.0 1894.0  989.0           365
+ 2018 1787.0 1390.0 1124.0 11231.0 3266.0 235.0 2655.0 1197.0           365
+ 2019 1517.0 1085.0  880.0  7982.0 2406.0 196.0 1947.0 1074.0           281
+
+==============================================================================
+DONE
+==============================================================================
+Excel summary: cleaned_data/pharma_eda_summary.xlsx

@@ -1,0 +1,99 @@
+
+====================================================================================================
+q1_pareto_revenue_volume  (8 rows -> sql_outputs/q1_pareto_revenue_volume.csv)
+====================================================================================================
+atc_code        therapy_area  total_units  total_revenue_inr  revenue_rank  revenue_share_pct  cumulative_revenue_pct  volume_share_pct        pareto_class
+     R03         Respiratory      11609.0          1741323.0             1              37.63                   37.63              9.10 A - top 80% revenue
+   N02BE        Pain & fever      63005.0          1260108.0             2              27.23                   64.86             49.38 A - top 80% revenue
+    N05B  Mental health (Rx)      18646.0           745829.0             3              16.12                   80.98             14.61 A - top 80% revenue
+   M01AB Pain & inflammation      10601.0           318028.0             4               6.87                   87.85              8.31          B/C - tail
+   M01AE Pain & inflammation       8205.0           205116.0             5               4.43                   92.28              6.43          B/C - tail
+   N02BA        Pain & fever       8172.0           122583.0             6               2.65                   94.93              6.40          B/C - tail
+     R06             Allergy       6108.0           122156.0             7               2.64                   97.57              4.79          B/C - tail
+    N05C  Mental health (Rx)       1250.0           112496.0             8               2.43                  100.00              0.98          B/C - tail
+
+====================================================================================================
+q2_rolling_averages_last_90_days  (720 rows -> sql_outputs/q2_rolling_averages_last_90_days.csv)
+====================================================================================================
+atc_code  sale_date  units_sold  ma_7d  ma_28d  momentum_7d_vs_28d_pct  volatility_range_ratio_28d demand_signal
+   M01AB 2019-07-11        3.33   5.19    5.02                     3.4                        1.76        Steady
+   M01AB 2019-07-12       11.00   6.14    5.30                    16.0                        1.85        Steady
+   M01AB 2019-07-13        5.00   6.24    5.23                    19.4                        1.88        Steady
+   M01AB 2019-07-14        6.00   6.29    5.30                    18.7                        1.85        Steady
+   M01AB 2019-07-15        7.33   6.48    5.32                    21.7                        1.85 Demand rising
+   M01AB 2019-07-16        7.00   7.09    5.39                    31.6                        1.82 Demand rising
+   M01AB 2019-07-17        3.99   6.24    5.40                    15.4                        1.82        Steady
+   M01AB 2019-07-18       11.00   7.33    5.62                    30.5                        1.75 Demand rising
+   M01AB 2019-07-19        7.33   6.81    5.77                    17.9                        1.70        Steady
+   M01AB 2019-07-20        4.34   6.71    5.82                    15.3                        1.69        Steady
+   M01AB 2019-07-21        6.34   6.76    5.71                    18.3                        1.72        Steady
+   M01AB 2019-07-22        1.00   5.86    5.39                     8.6                        1.85        Steady
+
+====================================================================================================
+q3_seasonal_surge_index  (32 rows -> sql_outputs/q3_seasonal_surge_index.csv)
+====================================================================================================
+atc_code        therapy_area season  avg_daily_units_in_season  avg_daily_units_all_year  surge_index  season_rank planning_action
+   M01AB Pain & inflammation Summer                       5.12                      5.03         1.02            1          Normal
+   M01AB Pain & inflammation Autumn                       5.06                      5.03         1.01            2          Normal
+   M01AB Pain & inflammation Winter                       4.99                      5.03         0.99            3          Normal
+   M01AB Pain & inflammation Spring                       4.96                      5.03         0.98            4          Normal
+   M01AE Pain & inflammation Winter                       4.36                      3.90         1.12            1          Normal
+   M01AE Pain & inflammation Autumn                       3.89                      3.90         1.00            2          Normal
+   M01AE Pain & inflammation Spring                       3.71                      3.90         0.95            3          Normal
+   M01AE Pain & inflammation Summer                       3.66                      3.90         0.94            4          Normal
+   N02BA        Pain & fever Winter                       4.36                      3.88         1.12            1          Normal
+   N02BA        Pain & fever Autumn                       3.81                      3.88         0.98            2          Normal
+   N02BA        Pain & fever Spring                       3.81                      3.88         0.98            3          Normal
+   N02BA        Pain & fever Summer                       3.57                      3.88         0.92            4          Normal
+
+====================================================================================================
+q4_estimated_lost_revenue_stockouts  (4 rows -> sql_outputs/q4_estimated_lost_revenue_stockouts.csv)
+====================================================================================================
+atc_code        therapy_area  stockout_days  est_lost_units  est_lost_revenue_inr  lost_as_pct_of_actual_revenue  loss_rank
+     R03         Respiratory            198          1490.4              223560.0                          12.84          1
+   N02BE        Pain & fever             25           912.1               18241.0                           1.45          2
+    N05B  Mental health (Rx)             39           351.3               14052.0                           1.88          3
+   M01AB Pain & inflammation             19           118.7                3562.0                           1.12          4
+
+====================================================================================================
+q5_yoy_monthly_growth  (552 rows -> sql_outputs/q5_yoy_monthly_growth.csv)
+====================================================================================================
+atc_code  year  month_num month_name  units  units_prev_year  yoy_units_growth_pct  revenue_inr           yoy_trend
+   M01AB  2014          1        Jan  127.7              NaN                   NaN       3831.0 No prior-year month
+   M01AB  2014          2        Feb  133.3              NaN                   NaN       4000.0 No prior-year month
+   M01AB  2014          3        Mar  137.4              NaN                   NaN       4123.0 No prior-year month
+   M01AB  2014          4        Apr  113.1              NaN                   NaN       3393.0 No prior-year month
+   M01AB  2014          5        May  101.8              NaN                   NaN       3054.0 No prior-year month
+   M01AB  2014          6        Jun  112.1              NaN                   NaN       3362.0 No prior-year month
+   M01AB  2014          7        Jul  117.1              NaN                   NaN       3512.0 No prior-year month
+   M01AB  2014          8        Aug  124.8              NaN                   NaN       3744.0 No prior-year month
+   M01AB  2014          9        Sep  108.8              NaN                   NaN       3263.0 No prior-year month
+   M01AB  2014         10        Oct  101.2              NaN                   NaN       3036.0 No prior-year month
+   M01AB  2014         11        Nov  138.1              NaN                   NaN       4142.0 No prior-year month
+   M01AB  2014         12        Dec  131.9              NaN                   NaN       3957.0 No prior-year month
+
+====================================================================================================
+q6_weekend_lift_and_reorder_point  (8 rows -> sql_outputs/q6_weekend_lift_and_reorder_point.csv)
+====================================================================================================
+atc_code        therapy_area demand_type  avg_weekday_units  avg_weekend_units  weekend_lift_pct  avg_daily_units  std_daily_units  safety_stock_units  reorder_point_units
+   N02BE        Pain & fever    Variable              28.49              33.49              17.5            29.92            15.59                68.0                277.5
+    N05B  Mental health (Rx)    Variable               9.52               7.19             -24.5             8.85             5.60                24.5                 86.4
+     R03         Respiratory     Erratic               5.59               5.32              -4.9             5.51             6.43                28.1                 66.6
+   M01AB Pain & inflammation    Variable               4.84               5.51              13.7             5.03             2.74                12.0                 47.2
+   N02BA        Pain & fever    Variable               3.89               3.85              -1.0             3.88             2.38                10.4                 37.6
+   M01AE Pain & inflammation    Variable               3.66               4.48              22.3             3.90             2.14                 9.3                 36.6
+     R06             Allergy    Variable               2.81               3.13              11.7             2.90             2.42                10.5                 30.8
+    N05C  Mental health (Rx)     Erratic               0.65               0.44             -32.6             0.59             1.09                 4.8                  8.9
+
+====================================================================================================
+q7_abc_xyz_inventory_segmentation  (8 rows -> sql_outputs/q7_abc_xyz_inventory_segmentation.csv)
+====================================================================================================
+atc_code        therapy_area  revenue_rank  revenue_inr   cv abc_class xyz_class                                             stocking_policy
+     R03         Respiratory             1    1741323.0 1.17         A         Z       High value, erratic: keep safety stock, review weekly
+   N02BE        Pain & fever             2    1260108.0 0.52         A         X High value, predictable: automatic reorder, never stock out
+    N05B  Mental health (Rx)             3     745829.0 0.63         A         Y High value, predictable: automatic reorder, never stock out
+   M01AB Pain & inflammation             4     318028.0 0.54         B         X                Low value, predictable: periodic bulk orders
+   M01AE Pain & inflammation             5     205116.0 0.55         B         X                Low value, predictable: periodic bulk orders
+   N02BA        Pain & fever             6     122583.0 0.61         B         Y                Low value, predictable: periodic bulk orders
+     R06             Allergy             7     122156.0 0.83         B         Y                Low value, predictable: periodic bulk orders
+    N05C  Mental health (Rx)             8     112496.0 1.84         C         Z          Low value, erratic: order on demand, minimal stock

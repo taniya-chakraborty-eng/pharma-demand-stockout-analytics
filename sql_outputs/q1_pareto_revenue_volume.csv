@@ -1,0 +1,9 @@
+atc_code,therapy_area,total_units,total_revenue_inr,revenue_rank,revenue_share_pct,cumulative_revenue_pct,volume_share_pct,pareto_class
+R03,Respiratory,11609.0,1741323.0,1,37.63,37.63,9.1,A - top 80% revenue
+N02BE,Pain & fever,63005.0,1260108.0,2,27.23,64.86,49.38,A - top 80% revenue
+N05B,Mental health (Rx),18646.0,745829.0,3,16.12,80.98,14.61,A - top 80% revenue
+M01AB,Pain & inflammation,10601.0,318028.0,4,6.87,87.85,8.31,B/C - tail
+M01AE,Pain & inflammation,8205.0,205116.0,5,4.43,92.28,6.43,B/C - tail
+N02BA,Pain & fever,8172.0,122583.0,6,2.65,94.93,6.4,B/C - tail
+R06,Allergy,6108.0,122156.0,7,2.64,97.57,4.79,B/C - tail
+N05C,Mental health (Rx),1250.0,112496.0,8,2.43,100.0,0.98,B/C - tail

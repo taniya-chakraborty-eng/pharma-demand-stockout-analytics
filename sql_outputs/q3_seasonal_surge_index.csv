@@ -1,0 +1,33 @@
+atc_code,therapy_area,season,avg_daily_units_in_season,avg_daily_units_all_year,surge_index,season_rank,planning_action
+M01AB,Pain & inflammation,Summer,5.12,5.03,1.02,1,Normal
+M01AB,Pain & inflammation,Autumn,5.06,5.03,1.01,2,Normal
+M01AB,Pain & inflammation,Winter,4.99,5.03,0.99,3,Normal
+M01AB,Pain & inflammation,Spring,4.96,5.03,0.98,4,Normal
+M01AE,Pain & inflammation,Winter,4.36,3.9,1.12,1,Normal
+M01AE,Pain & inflammation,Autumn,3.89,3.9,1.0,2,Normal
+M01AE,Pain & inflammation,Spring,3.71,3.9,0.95,3,Normal
+M01AE,Pain & inflammation,Summer,3.66,3.9,0.94,4,Normal
+N02BA,Pain & fever,Winter,4.36,3.88,1.12,1,Normal
+N02BA,Pain & fever,Autumn,3.81,3.88,0.98,2,Normal
+N02BA,Pain & fever,Spring,3.81,3.88,0.98,3,Normal
+N02BA,Pain & fever,Summer,3.57,3.88,0.92,4,Normal
+N02BE,Pain & fever,Winter,39.02,29.92,1.3,1,Surge - stock up
+N02BE,Pain & fever,Autumn,35.48,29.92,1.19,2,Normal
+N02BE,Pain & fever,Spring,26.24,29.92,0.88,3,Normal
+N02BE,Pain & fever,Summer,20.24,29.92,0.68,4,Low season - reduce orders
+N05B,Mental health (Rx),Winter,9.91,8.85,1.12,1,Normal
+N05B,Mental health (Rx),Autumn,9.34,8.85,1.05,2,Normal
+N05B,Mental health (Rx),Summer,8.44,8.85,0.95,3,Normal
+N05B,Mental health (Rx),Spring,7.87,8.85,0.89,4,Normal
+N05C,Mental health (Rx),Winter,0.68,0.59,1.14,1,Normal
+N05C,Mental health (Rx),Spring,0.57,0.59,0.96,2,Normal
+N05C,Mental health (Rx),Autumn,0.57,0.59,0.96,3,Normal
+N05C,Mental health (Rx),Summer,0.56,0.59,0.94,4,Normal
+R03,Respiratory,Winter,7.19,5.51,1.3,1,Surge - stock up
+R03,Respiratory,Autumn,5.89,5.51,1.07,2,Normal
+R03,Respiratory,Spring,5.69,5.51,1.03,3,Normal
+R03,Respiratory,Summer,3.46,5.51,0.63,4,Low season - reduce orders
+R06,Allergy,Spring,4.29,2.9,1.48,1,Surge - stock up
+R06,Allergy,Summer,3.48,2.9,1.2,2,Surge - stock up
+R06,Allergy,Autumn,2.06,2.9,0.71,3,Low season - reduce orders
+R06,Allergy,Winter,1.57,2.9,0.54,4,Low season - reduce orders

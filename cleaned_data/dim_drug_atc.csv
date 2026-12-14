@@ -1,0 +1,9 @@
+atc_code,therapeutic_class,therapy_area,avg_daily_units,cv,demand_type,is_high_velocity,unit_price_inr
+M01AB,"Anti-inflammatory (NSAID) - acetic acid derivatives, e.g. diclofenac",Pain & inflammation,5.034,0.544,Variable,1,30.0
+M01AE,"Anti-inflammatory (NSAID) - propionic acid derivatives, e.g. ibuprofen",Pain & inflammation,3.896,0.548,Variable,0,25.0
+N02BA,"Analgesic - salicylic acid derivatives, e.g. aspirin",Pain & fever,3.88,0.614,Variable,0,15.0
+N02BE,"Analgesic - pyrazolones and anilides, e.g. paracetamol",Pain & fever,29.917,0.521,Variable,1,20.0
+N05B,"Psycholeptic - anxiolytics, e.g. alprazolam",Mental health (Rx),8.854,0.633,Variable,1,40.0
+N05C,"Psycholeptic - hypnotics and sedatives, e.g. zolpidem",Mental health (Rx),0.594,1.842,Erratic,0,90.0
+R03,"Drugs for obstructive airway diseases, e.g. salbutamol inhaler",Respiratory,5.512,1.166,Erratic,1,150.0
+R06,"Antihistamines for systemic use, e.g. cetirizine",Allergy,2.9,0.833,Variable,0,20.0
