@@ -1,0 +1,25 @@
+atc_code,model,wape_pct,mae_units,chosen
+M01AB,Seasonal naive,21.4,8.0,False
+M01AB,Holt-Winters,15.3,5.7,True
+M01AB,SARIMA,15.5,5.8,False
+M01AE,Seasonal naive,28.1,7.5,False
+M01AE,Holt-Winters,26.9,7.2,False
+M01AE,SARIMA,26.8,7.2,True
+N02BA,Seasonal naive,26.2,5.7,False
+N02BA,Holt-Winters,24.1,5.2,True
+N02BA,SARIMA,24.2,5.2,False
+N02BE,Seasonal naive,20.4,43.0,False
+N02BE,Holt-Winters,20.7,43.6,False
+N02BE,SARIMA,17.9,37.8,True
+N05B,Seasonal naive,27.0,16.2,False
+N05B,Holt-Winters,20.5,12.3,False
+N05B,SARIMA,18.9,11.3,True
+N05C,Seasonal naive,67.9,3.5,False
+N05C,Holt-Winters,48.6,2.5,True
+N05C,SARIMA,50.6,2.6,False
+R03,Seasonal naive,47.2,26.0,False
+R03,Holt-Winters,43.0,23.7,False
+R03,SARIMA,41.2,22.7,True
+R06,Seasonal naive,35.1,8.4,False
+R06,Holt-Winters,29.1,6.9,False
+R06,SARIMA,24.7,5.9,True
