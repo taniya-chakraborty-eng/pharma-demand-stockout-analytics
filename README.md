@@ -88,6 +88,7 @@ python phase2_clean_eda.py           # cleaning, star schema, Excel EDA
 python load_to_sqlite.py             # builds pharma_commercial.db
 python run_queries.py                # runs queries.sql, saves sql_outputs/
 python make_dashboard_preview.py     # dashboard preview images
+python make_powerbi_workbook.py      # cleaned_data/powerbi_model.xlsx for Power BI on the web (Mac)
 ```
 Then build the Power BI report with `POWERBI_GUIDE.md`.
 

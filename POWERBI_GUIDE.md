@@ -5,6 +5,14 @@ Author: Taniya Chakraborty
 Power BI Desktop is free but runs **only on Windows**. Build `pharma_dashboard.pbix` with these steps.
 The PNGs in `dashboard_preview/` show the same KPIs and charts (made in Python); use them to check your numbers.
 
+### On a Mac (no Power BI Desktop)
+Use Power BI on the web: sign in at **app.powerbi.com** with a college/work email (Gmail is not accepted)
+→ **My workspace → New → Upload a file → Excel** → choose `cleaned_data/powerbi_model.xlsx`
+(made by `python make_powerbi_workbook.py`; it holds the 3 tables). Then **Open data model** to add the
+relationships in step 2 and the measures in step 3, and build the 2 pages from step 4 in a new report.
+If the web editor will not let you add relationships or measures, build the file on any Windows PC
+(college lab) with Power BI Desktop using the steps below.
+
 ## 1. Load the data
 1. Power BI Desktop → **Get data → Text/CSV** → load `cleaned_data/fact_daily_sales.csv`, `dim_drug_atc.csv`, `dim_calendar.csv`.
 2. In **Transform data (Power Query)** set types:
