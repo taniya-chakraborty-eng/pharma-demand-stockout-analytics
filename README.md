@@ -2,6 +2,8 @@
 
 **Author:** Taniya Chakraborty · B.Tech Biotechnology, Amity University Kolkata
 
+![Python](https://img.shields.io/badge/Python-pandas-3776AB?logo=python&logoColor=white) ![SQL](https://img.shields.io/badge/SQL-SQLite%20·%20CTEs%20·%20window%20functions-003B57?logo=sqlite&logoColor=white) ![Power BI](https://img.shields.io/badge/Power%20BI-DAX-F2C811?logo=powerbi&logoColor=black) ![Excel](https://img.shields.io/badge/Excel-EDA-217346?logo=microsoftexcel&logoColor=white) ![Data](https://img.shields.io/badge/data-Kaggle%20CC%20BY--NC%204.0-1F3864)
+
 End-to-end analytics project on **6 years of daily pharmacy sales (2014–2019, 8 ATC drug classes)**:
 Python data cleaning and star-schema modelling → SQLite with interview-grade SQL (CTEs, window functions) →
 Power BI dashboard → business recommendations on stock levels, seasonality and stockout risk.
@@ -31,21 +33,10 @@ and over-stocking slow, erratic ones (blocked cash, expiry). Questions answered:
 - The pharmacy is **not in India**, so seasons are meteorological (Winter = Dec–Feb), not Indian monsoon seasons.
 
 ## Architecture
-```text
-raw_data/salesdaily.csv (wide: 1 row per day, 8 ATC columns)
-        │  phase2_clean_eda.py  (audit → melt → flags → star schema → Excel EDA)
-        ▼
-cleaned_data/  fact_daily_sales.csv  (16,848 rows: day × ATC)
-               dim_drug_atc.csv      (8 rows: class, therapy area, CV, demand type, assumed price)
-               dim_calendar.csv      (2,106 rows: year, month, quarter, weekday, weekend, season)
-               pharma_eda_summary.xlsx (Pareto, CV, seasonal surge, yearly units, data quality)
-        │  load_to_sqlite.py  (typed schema, PK/FK, CHECK constraints, orphan check)
-        ▼
-pharma_commercial.db ── queries.sql (7 queries) ── run_queries.py → sql_outputs/*.csv
-        │
-        ▼
-Power BI (POWERBI_GUIDE.md: relationships, DAX, 2-page wireframe)  ·  dashboard_preview/*.png
-```
+![Data pipeline](docs/pipeline.png)
+
+### Data model
+![Star schema](docs/star_schema.png)
 
 ## Key insights
 | # | Insight | Evidence |
@@ -57,6 +48,9 @@ Power BI (POWERBI_GUIDE.md: relationships, DAX, 2-page wireframe)  ·  dashboard
 | 5 | **Weekend pattern differs by class**: N02BE +17.5% and M01AE +22.3% on weekends, but anxiolytics (N05B, prescription) −24.5%. | Q6 |
 | 6 | **Demand grew 18.0%** in 2018 vs 2017 (units), led by R03 (+40.2%) and N05B (+27.8%). | yearly units |
 | 7 | Total across all classes: **127,596 units, ₹46.3 lakh revenue (assumed prices), 281 possible stockout drug-days, ₹2.6 lakh est. lost revenue.** | KPI cards |
+
+### Inventory segmentation
+![ABC-XYZ matrix](docs/abc_xyz_matrix.png)
 
 ## Business recommendations
 1. **R03 inhalers:** hold safety stock (reorder at **~67 units**, 7-day lead time, 95% service level) and raise stock
